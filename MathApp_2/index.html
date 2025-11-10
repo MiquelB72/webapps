@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Práctica de operaciones matemáticas - ESO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-container">
+    <!-- ====== MENÚ ====== -->
+    <section id="menu-screen" class="screen active">
+      <header class="menu-header">
+        <h1>Práctica de operaciones matemáticas</h1>
+        <p class="subtitle">Nivel ESO (Barcelona)</p>
+        <p class="description">
+          Elige un tipo de ejercicio. Puedes practicar libremente o hacer un examen cronometrado de 10 preguntas.
+        </p>
+      </header>
+
+      <div class="mode-box">
+        <div class="mode-row">
+          <label class="switch">
+            <input type="checkbox" id="exam-toggle" />
+            <span class="slider"></span>
+          </label>
+          <span class="mode-label"><strong>Modo examen</strong> (10 ejercicios)</span>
+        </div>
+
+        <div class="exam-options" id="exam-options" hidden>
+          <label for="exam-type">Tipo de examen:</label>
+          <select id="exam-type">
+            <option value="mixto">Mixto (todas)</option>
+            <option value="suma">Sumas</option>
+            <option value="resta">Restas</option>
+            <option value="multiplicacion">Multiplicaciones</option>
+            <option value="division">Divisiones</option>
+            <option value="potencia">Potencias</option>
+            <option value="ecuacion">Ecuaciones</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="menu-buttons">
+        <button class="operation-button" data-operation-type="suma">Sumas</button>
+        <button class="operation-button" data-operation-type="resta">Restas</button>
+        <button class="operation-button" data-operation-type="multiplicacion">Multiplicaciones</button>
+        <button class="operation-button" data-operation-type="division">Divisiones</button>
+        <button class="operation-button" data-operation-type="potencia">Potencias</button>
+        <button class="operation-button" data-operation-type="ecuacion">Ecuaciones</button>
+      </div>
+
+      <section class="leaderboard">
+        <h3>🏆 Mejores tiempos (Examen de 10)</h3>
+        <div class="leaderboard-controls">
+          <label for="lb-type">Tipo:</label>
+          <select id="lb-type">
+            <option value="mixto">Mixto</option>
+            <option value="suma">Sumas</option>
+            <option value="resta">Restas</option>
+            <option value="multiplicacion">Multiplicaciones</option>
+            <option value="division">Divisiones</option>
+            <option value="potencia">Potencias</option>
+            <option value="ecuacion">Ecuaciones</option>
+          </select>
+        </div>
+        <table class="table" id="leaderboard-table" aria-label="Mejores tiempos">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tiempo total</th>
+              <th>Fecha</th>
+              <th>Puntuación</th>
+            </tr>
+          </thead>
+          <tbody><!-- Rellenado por JS --></tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- ====== EJERCICIO ====== -->
+    <section id="exercise-screen" class="screen">
+      <header class="exercise-header">
+        <button id="back-menu-btn" class="secondary-button">← Volver al menú</button>
+
+        <div class="exercise-info">
+          <h2 id="exercise-title">Sumas</h2>
+          <p id="exercise-type-label" class="exercise-type-label">Tipo de ejercicio: Sumas</p>
+          <p id="mode-indicator" class="mode-indicator">Modo práctica</p>
+        </div>
+
+        <div class="timer-box">
+          <span class="timer-label">Tiempo:</span>
+          <span id="timer" class="timer-value">00:00</span>
+        </div>
+      </header>
+
+      <section class="exercise-main">
+        <div class="operation-box" id="operation-box">
+          <p id="operation-text" class="operation-text">Aquí aparecerá la operación</p>
+        </div>
+
+        <div class="answer-row">
+          <input id="answer-input" class="answer-input" type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="Escribe tu respuesta aquí y pulsa Enter…" />
+          <button id="check-btn" class="primary-button">Comprobar</button>
+        </div>
+
+        <div class="solution-box">
+          <span class="solution-label">Solución:</span>
+          <span id="solution-text" class="solution-text">---</span>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Resueltos:</span>
+            <span id="stat-solved" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Tiempo medio:</span>
+            <span id="stat-avg" class="stat-value">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Racha:</span>
+            <span id="stat-streak" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <p id="exercise-counter" class="exercise-counter">Ejercicios realizados: 0</p>
+      </section>
+
+      <section class="exercise-buttons">
+        <button id="show-solution-btn" class="primary-button">Mostrar solución</button>
+        <button id="refresh-btn" class="primary-button outlined">Refrescar</button>
+      </section>
+    </section>
+
+    <!-- ====== RESULTADOS EXAMEN ====== -->
+    <section id="exam-results" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <h3>Resultados del examen</h3>
+        <p id="exam-summary">Has completado el examen.</p>
+        <table class="table tight" id="exam-breakdown">
+          <thead>
+            <tr>
+              <th>#</th><th>Tipo</th><th>Correcto</th><th>Tiempo</th>
+            </tr>
+          </thead>
+          <tbody><!-- JS --></tbody>
+        </table>
+        <div class="modal-actions">
+          <button id="exam-close" class="primary-button">Aceptar</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Práctica de operaciones matemáticas · Nivel ESO</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
